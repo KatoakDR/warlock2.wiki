@@ -1,0 +1,1 @@
+Welcome to the warlock2 wiki!
