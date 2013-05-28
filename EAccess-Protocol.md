@@ -95,20 +95,20 @@ Code to hash password (pretty basic, works though):
     }
 
 Client sends 2 details:
-1) username (plaintext)
-1) hashed password
+1. username (plaintext)
+1. hashed password
 
 Successful auth:
 Server Responds with 4 details:
-1) Username (may be differnt capitalization the one sent)
-2) the word KEY in all caps (does this mean there may be more later?)
-3) the key, this can be matched with the one that the server sends with Action L
-4) full name of person registered with account
+1. Username (may be differnt capitalization the one sent)
+2. the word KEY in all caps (does this mean there may be more later?)
+3. the key, this can be matched with the one that the server sends with Action L
+4. full name of person registered with account
 
 Bad User or Pass:
 Sever responds with 2 details:
-1) EMPTY
-2) NORECORD if bad user, PASSWORD if bad password
+1. EMPTY
+2. NORECORD if bad user, PASSWORD if bad password
 
 Example Exchange:
 
@@ -120,37 +120,37 @@ This is the client telling the server what game we want to play, the server resp
 '''Keep in mind that if a trial is available, you will start the trial with this action.'''
 
 Client sends 1 detail:
-1) Game Code (ex: DR)
+1. Game Code (ex: DR)
 
 Server Responds with 5+ details:
-1) Game Name
-2) Account Type (PREMIUM|NORMAL|TRIAL <-- are known ones)
-3) (Unknown) 0?
-4) (Unknown) Blank... nothing in it
+1. Game Name
+2. Account Type (PREMIUM|NORMAL|TRIAL <-- are known ones)
+3. (Unknown) 0?
+4. (Unknown) Blank... nothing in it
 The rest is a config file, which appears to have URLs/Filepaths in it: (a whole lot)
-5) ROOT=sgc/dr
-6) MKTG=info/default.htm
-7) MAIN=main/default.htm
-8) GAMEINFO=information/default.htm
-9) PLAYINFO=main/default.htm
-10) MSGBRD=message/default.htm
-11) CHAT=chat/default.htm
-12) FILES=files/default.htm
-13) COMMING=main/default.htm
-14) STUFF=main/comingsoon.htm
-15) BILLINGFAQ=account/default.htm
-16) BILLINGOPTIONS=offer/payment.htm
-17) LTSIGNUP=https://account.play.net/simunet_private/cc-signup.cgi
-18) BILLINGINFO=http://account.play.net/simunet_private/acctInfo.cgi?key={KEY}
-19) SITE=sgc.GAMES=main/games.htm
-20) FEEDBACK=feedback/default.htm
-21) MAILFAIL=/sgc/dr/feedback/mailfail.htm
-22) MAILSUCC=/sgc/dr/feedback/mailsent.htm
-23) MAILSERVE=SGC
-24) SIGNUP=http://ad-track.play.net/sgc/signup_redirect.cgi
-25) SIGNUPA=http://ad-track.play.net/sgc/signup_again.cgi
+5. ROOT=sgc/dr
+6. MKTG=info/default.htm
+7. MAIN=main/default.htm
+8. GAMEINFO=information/default.htm
+9. PLAYINFO=main/default.htm
+10. MSGBRD=message/default.htm
+11. CHAT=chat/default.htm
+12. FILES=files/default.htm
+13. COMMING=main/default.htm
+14. STUFF=main/comingsoon.htm
+15. BILLINGFAQ=account/default.htm
+16. BILLINGOPTIONS=offer/payment.htm
+17. LTSIGNUP=https://account.play.net/simunet_private/cc-signup.cgi
+18. BILLINGINFO=http://account.play.net/simunet_private/acctInfo.cgi?key={KEY}
+19. SITE=sgc.GAMES=main/games.htm
+20. FEEDBACK=feedback/default.htm
+21. MAILFAIL=/sgc/dr/feedback/mailfail.htm
+22. MAILSUCC=/sgc/dr/feedback/mailsent.htm
+23. MAILSERVE=SGC
+24. SIGNUP=http://ad-track.play.net/sgc/signup_redirect.cgi
+25. SIGNUPA=http://ad-track.play.net/sgc/signup_again.cgi
 
-Example trasaction:
+Example transaction:
 
     Client> G(0x09)DR(0x0d,0x0a)Server> G(0x09)DragonRealms(0x09)PREMIUM(0x09)0(0x09)(0x09)ROOT=sgc/dr(0x09)MKTG=info/default.htm(0x09)MAIN=main/default.htm(0x09)GAMEINFO=information/default.htm(0x09)PLAYINFO=main/default.htm(0x09)MSGBRD=message/default.htm(0x09)CHAT=chat/default.htm(0x09)FILES=files/default.htm(0x09)COMMING=main/default.htm(0x09)STUFF=main/comingsoon.htm(0x09)BILLINGFAQ=account/default.htm(0x09)BILLINGOPTIONS=offer/payment.htm(0x09)LTSIGNUP=https://account.play.net/simunet_private/cc-signup.cgi(0x09)BILLINGINFO=http://account.play.net/simunet_private/acctInfo.cgi?key={KEY}&SITE=sgc(0x09)GAMES=main/games.htm(0x09)FEEDBACK=feedback/default.htm(0x09)MAILFAIL=/sgc/dr/feedback/mailfail.htm(0x09)MAILSUCC=/sgc/dr/feedback/mailsent.htm(0x09)MAILSERVE=SGC(0x09)SIGNUP=http://ad-track.play.net/sgc/signup_redirect.cgi(0x09)SIGNUPA=http://ad-track.play.net/sgc/signup_again.cgi(0x0a)
 
@@ -160,13 +160,13 @@ This is the client requesting a list of charactors, it also returns how many cha
 Client Sends No Details
 
 Server Responds with 3+(2xn) details:
-1) Unsure, guessing number of charactors used (more experimentation required)
-2) Number of Charactor Slots Available
-3) Unknown
-4) Unknown
+1. Unsure, guessing number of charactors used (more experimentation required)
+2. Number of Charactor Slots Available
+3. Unknown
+4. Unknown
 Repeat the next two for each character
-5) Character Code
-6) Character Name
+5. Character Code
+6. Character Name
 
 Example Server Exchange:
 
@@ -177,21 +177,21 @@ Example Server Exchange:
 Tells the server you want to play a character, server responds with connection info. With this, you can create a character, just put a 0 in place of where you would specify the character code from the C action. The server responds with a PAL format file where 1 line = 1 detail. The keycode in that file should match with the one we received after doing the A action.
 
 Client Sends 2 Details:
-1) Character Code of character to play (0 if new char)
-2) the word "PLAY"
+1. Character Code of character to play (0 if new char)
+2. the word "PLAY"
 
 Server Sends 10 Details.
-1) - Word "OK"? Assuming this means you're cool, and can join that game.
+1. - Word "OK"? Assuming this means you're cool, and can join that game.
 The rest seems to be the contents of the PAL file to connect. (Each line it's own detail)
 I assume it doesn't have to generate these lines in order, or this number of lines BEWARE
-2) UPPORT=5535
-3) GAME=WIZ
-4) GAMECODE=DR
-5) FULLGAMENAME=Wizard Front End
-6) GAMEFILE=WIZARD.EXE
-7) GAMEHOST=dr.simutronics.net
-8) GAMEPORT=4901
-9) KEY=15352427991eea6e21e8e5f6aae3432c
+2. UPPORT=5535
+3. GAME=WIZ
+4. GAMECODE=DR
+5. FULLGAMENAME=Wizard Front End
+6. GAMEFILE=WIZARD.EXE
+7. GAMEHOST=dr.simutronics.net
+8. GAMEPORT=4901
+9. KEY=15352427991eea6e21e8e5f6aae3432c
 
 HEX CODES -> KEY
     (0x09) = Tab or \t
