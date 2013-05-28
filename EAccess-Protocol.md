@@ -95,11 +95,13 @@ Code to hash password (pretty basic, works though):
     }
 
 Client sends 2 details:
+
 1. username (plaintext)
-1. hashed password
+2. hashed password
 
 Successful auth:
 Server Responds with 4 details:
+
 1. Username (may be differnt capitalization the one sent)
 2. the word KEY in all caps (does this mean there may be more later?)
 3. the key, this can be matched with the one that the server sends with Action L
@@ -107,6 +109,7 @@ Server Responds with 4 details:
 
 Bad User or Pass:
 Sever responds with 2 details:
+
 1. EMPTY
 2. NORECORD if bad user, PASSWORD if bad password
 
@@ -120,9 +123,11 @@ This is the client telling the server what game we want to play, the server resp
 '''Keep in mind that if a trial is available, you will start the trial with this action.'''
 
 Client sends 1 detail:
+
 1. Game Code (ex: DR)
 
 Server Responds with 5+ details:
+
 1. Game Name
 2. Account Type (PREMIUM|NORMAL|TRIAL <-- are known ones)
 3. (Unknown) 0?
@@ -160,6 +165,7 @@ This is the client requesting a list of charactors, it also returns how many cha
 Client Sends No Details
 
 Server Responds with 3+(2xn) details:
+
 1. Unsure, guessing number of charactors used (more experimentation required)
 2. Number of Charactor Slots Available
 3. Unknown
@@ -177,10 +183,12 @@ Example Server Exchange:
 Tells the server you want to play a character, server responds with connection info. With this, you can create a character, just put a 0 in place of where you would specify the character code from the C action. The server responds with a PAL format file where 1 line = 1 detail. The keycode in that file should match with the one we received after doing the A action.
 
 Client Sends 2 Details:
+
 1. Character Code of character to play (0 if new char)
 2. the word "PLAY"
 
 Server Sends 10 Details.
+
 1. - Word "OK"? Assuming this means you're cool, and can join that game.
 The rest seems to be the contents of the PAL file to connect. (Each line it's own detail)
 I assume it doesn't have to generate these lines in order, or this number of lines BEWARE
@@ -199,6 +207,7 @@ HEX CODES -> KEY
     (0x0a) = LF or \n (line return)
 
 ## ENDING NOTES
+
 File based off of Sean and Marshal's SGE_INFO file,
 Will took and reorganized existing information, while
 adding new things found when using zMUD.
