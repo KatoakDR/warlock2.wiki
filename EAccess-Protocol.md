@@ -20,15 +20,15 @@ host: eaccess.play.net<br />
 port: 7900
 
 ## Protocol Order
-1 Send version Line (optional) Example: AL4334 SGE16 1 14<br />if version sent, server responds with CURRENT if current version.
-2 Send K action (following line syntax)
-3 Server Sends Key. (!!NOT LINE SYNTAX!!)
-4 Send Action A. (Login)<br />After this, if it fails or you want a different user... you must disconnect and reconnect
-5 Send actions to obtain information about games...
-6 Send Action G. (select Game)
-7 Send actions to obtain information about charactors
-8 Send Action L. (select charactor)
-9 Use response with any client.
+1. Send version Line (optional) Example: AL4334 SGE16 1 14<br />if version sent, server responds with CURRENT if current version.
+2. Send K action (following line syntax)
+3. Server Sends Key. (!!NOT LINE SYNTAX!!)
+4. Send Action A. (Login)<br />After this, if it fails or you want a different user... you must disconnect and reconnect
+5. Send actions to obtain information about games...
+6. Send Action G. (select Game)
+7. Send actions to obtain information about charactors
+8. Send Action L. (select charactor)
+9. Use response with any client.
 
 ## Line Syntax:
 _NOTE: Exemption on K Action, Server does not follow protocol in response! (see K Action detail)_
