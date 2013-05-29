@@ -1,7 +1,6 @@
 # E-Access protocol definition
 
-Authors: Marshall, Sean, Will<br />
-Last Update: 11-9-2004
+Authors: Marshall, Sean, Will
 
 ## Disclaimer
 Currently there are two official SIMU Endorsed Apps that talk with this protocol, SGE and zMUD
@@ -157,7 +156,8 @@ The rest is a config file, which appears to have URLs/Filepaths in it: (a whole 
 
 Example transaction:
 
-    Client> G(0x09)DR(0x0d,0x0a)Server> G(0x09)DragonRealms(0x09)PREMIUM(0x09)0(0x09)(0x09)ROOT=sgc/dr(0x09)MKTG=info/default.htm(0x09)MAIN=main/default.htm(0x09)GAMEINFO=information/default.htm(0x09)PLAYINFO=main/default.htm(0x09)MSGBRD=message/default.htm(0x09)CHAT=chat/default.htm(0x09)FILES=files/default.htm(0x09)COMMING=main/default.htm(0x09)STUFF=main/comingsoon.htm(0x09)BILLINGFAQ=account/default.htm(0x09)BILLINGOPTIONS=offer/payment.htm(0x09)LTSIGNUP=https://account.play.net/simunet_private/cc-signup.cgi(0x09)BILLINGINFO=http://account.play.net/simunet_private/acctInfo.cgi?key={KEY}&SITE=sgc(0x09)GAMES=main/games.htm(0x09)FEEDBACK=feedback/default.htm(0x09)MAILFAIL=/sgc/dr/feedback/mailfail.htm(0x09)MAILSUCC=/sgc/dr/feedback/mailsent.htm(0x09)MAILSERVE=SGC(0x09)SIGNUP=http://ad-track.play.net/sgc/signup_redirect.cgi(0x09)SIGNUPA=http://ad-track.play.net/sgc/signup_again.cgi(0x0a)
+    Client> G(0x09)DR(0x0d,0x0a)
+    Server> G(0x09)DragonRealms(0x09)PREMIUM(0x09)0(0x09)(0x09)ROOT=sgc/dr(0x09)MKTG=info/default.htm(0x09)MAIN=main/default.htm(0x09)GAMEINFO=information/default.htm(0x09)PLAYINFO=main/default.htm(0x09)MSGBRD=message/default.htm(0x09)CHAT=chat/default.htm(0x09)FILES=files/default.htm(0x09)COMMING=main/default.htm(0x09)STUFF=main/comingsoon.htm(0x09)BILLINGFAQ=account/default.htm(0x09)BILLINGOPTIONS=offer/payment.htm(0x09)LTSIGNUP=https://account.play.net/simunet_private/cc-signup.cgi(0x09)BILLINGINFO=http://account.play.net/simunet_private/acctInfo.cgi?key={KEY}&SITE=sgc(0x09)GAMES=main/games.htm(0x09)FEEDBACK=feedback/default.htm(0x09)MAILFAIL=/sgc/dr/feedback/mailfail.htm(0x09)MAILSUCC=/sgc/dr/feedback/mailsent.htm(0x09)MAILSERVE=SGC(0x09)SIGNUP=http://ad-track.play.net/sgc/signup_redirect.cgi(0x09)SIGNUPA=http://ad-track.play.net/sgc/signup_again.cgi(0x0a)
 
 ### C Action
 This is the client requesting a list of charactors, it also returns how many char slots are available. It also returns how many are used.
@@ -185,21 +185,21 @@ Tells the server you want to play a character, server responds with connection i
 Client Sends 2 Details:
 
 1. Character Code of character to play (0 if new char)
-2. the word "PLAY"
+2. the type of client to use "PLAY" for wizard, "STORM" for StormFront. We use "STORM" in Warlock2, "PLAY" in Warlock-GTK
 
-Server Sends 10 Details.
+Server Sends Details
 
 1. - Word "OK"? Assuming this means you're cool, and can join that game.
 The rest seems to be the contents of the PAL file to connect. (Each line it's own detail)
 I assume it doesn't have to generate these lines in order, or this number of lines BEWARE
 2. UPPORT=5535
-3. GAME=WIZ
-4. GAMECODE=DR
-5. FULLGAMENAME=Wizard Front End
-6. GAMEFILE=WIZARD.EXE
-7. GAMEHOST=dr.simutronics.net
-8. GAMEPORT=4901
-9. KEY=15352427991eea6e21e8e5f6aae3432c
+3. GAME=WIZ or GAME=STORM
+4. GAMECODE=DR 
+5. FULLGAMENAME=Wizard Front End or StormFront
+6. GAMEFILE=WIZARD.EXE or STORMFRONT.EXE
+7. GAMEHOST=dr.simutronics.net this is the host that we use
+8. GAMEPORT=4901 this is the port that we use
+9. KEY=15352427991eea6e21e8e5f6aae3432c this is the key that we use
 
 HEX CODES -> KEY
     (0x09) = Tab or \t
