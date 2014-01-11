@@ -12,17 +12,19 @@ Per Michael Niemeyer (Technical Aide, Simutronics Corporation)
   and will no longer be available for unauthorized third-party programs, such
   as USGE."
 
-Please note, this document was written originally before this comment was made.
+_Please note: This document was originally written before this comment was made. Also, the protocol has not changed since our original implementation over 10 years ago._
 
 ## Server
-host: eaccess.play.net<br />
+host: eaccess.play.net  
 port: 7900
 
 ## Protocol Order
-1. Send version Line (optional) Example: AL4334 SGE16 1 14<br />if version sent, server responds with CURRENT if current version.
+1. Send version Line (optional) Example: AL4334 SGE16 1 14  
+if version sent, server responds with CURRENT if current version.
 2. Send K action (following line syntax)
 3. Server Sends Key. (!!NOT LINE SYNTAX!!)
-4. Send Action A. (Login)<br />After this, if it fails or you want a different user... you must disconnect and reconnect
+4. Send Action A. (Login)  
+After this, if it fails or you want a different user... you must disconnect and reconnect
 5. Send actions to obtain information about games...
 6. Send Action G. (select Game)
 7. Send actions to obtain information about charactors
@@ -32,10 +34,10 @@ port: 7900
 ## Line Syntax:
 _NOTE: Exemption on K Action, Server does not follow protocol in response! (see K Action detail)_
 
-Action - Single Char<br />
-Details - May be multiple or no properties, each property prefixed by 0x09<br />
-Termination - 0x0a Hex Values ends server->client comm<br />
-0x0d,0x0a Hex Values ends client->server comm
+Action - Single Char  
+Details - May be multiple or no properties, each property prefixed by 0x09  
+Termination - 0x0a Hex Values ends server->client comm  
+0x0d,0x0a Hex Values ends client->server comm  
 
 ## Protocol Actions - Sending to server (summary only):
 * K - Server responses with Key (to encrypt password with)
@@ -60,48 +62,49 @@ TODO: See what it says if it's not a current version.
 
 ### K Action
 Invalid Line Syntax!
-This action is ussually done first, as it is needed for authentication, which is also needed for almost every other step.
+This action is usually done first, as it is needed for authentication, which is also needed for almost every other step.
 
 Example Client Server Response:
 
     Client> K(0x0d,0x0a)
     Server> |NMpR.uMjiEOmCMfGJTtrH\sWQqHdFhA(0x0a)
 
-The server response, will always be 32 charactors, then 0x0a
+The server response, will always be 32 characters, then 0x0a
 
 ### A Action
 This is the client sending the username and the hashed password (hashed by the K action's key)
 
 2nd detail seems to always contain something about the success
-* KEY - Successful auth, giving you a key to workwith
+* KEY - Successful auth, giving you a key to work with
 * NORECORD - There is no user with that username
 * PASSWORD - That's an incorrect password
 * REJECT - For suspended accounts, etc.
 There may be others for other types of account restrictions.
 
 Code to hash password (pretty basic, works though):
+
     char *sge_encrypt_password (char *passwd, char *hash) {
         int i;
         char *final;
-
+    
         final = g_new (char, 33); /* i.e. malloc (sizeof (char) * 33) */
         for (i = 0; i < 32 && passwd[i] != '\0' && hash[i] != '\0'; i++) {
             final[i] = (char)((hash[i] ^ (passwd[i] - 32)) + 32);
         }
         final[i] = '\0';
-
+    
         return final;
     }
 
 Client sends 2 details:
 
-1. username (plaintext)
+1. username (plain text)
 2. hashed password
 
 Successful auth:
 Server Responds with 4 details:
 
-1. Username (may be differnt capitalization the one sent)
+1. Username (may be different capitalization the one sent)
 2. the word KEY in all caps (does this mean there may be more later?)
 3. the key, this can be matched with the one that the server sends with Action L
 4. full name of person registered with account
@@ -166,8 +169,8 @@ Client Sends No Details
 
 Server Responds with 3+(2xn) details:
 
-1. Unsure, guessing number of charactors used (more experimentation required)
-2. Number of Charactor Slots Available
+1. Unsure, guessing number of characters used (more experimentation required)
+2. Number of Character Slots Available
 3. Unknown
 4. Unknown
 Repeat the next two for each character
@@ -203,8 +206,8 @@ I assume it doesn't have to generate these lines in order, or this number of lin
 
 HEX CODES -> KEY
     (0x09) = Tab or \t
-    (0x0d) = CR or \r (windows prefixes this to \n's.. annoyingly)
-    (0x0a) = LF or \n (line return)
+    (0x0d) = CR or \r (carriage return)
+    (0x0a) = LF or \n (new line)
 
 ## ENDING NOTES
 
