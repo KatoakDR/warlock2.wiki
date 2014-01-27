@@ -72,9 +72,10 @@ the text of this tag is the spell being prepared i.e <spell exist="spell">Harm E
 \<right>: contents of the right hand
 
 for \<left> and \<right>, the contents of that hand is the text within the tag, i.e. \<left>a scimitar\</left>
-   attributes:
-     exist: seems to be some kind of ID
-     noun: the noun part of the object
+
+    attributes:
+      exist: seems to be some kind of ID
+      noun: the noun part of the object
 
 \<clearStream>: empty tag, clears the window, I think.
  id: the window id
@@ -87,7 +88,7 @@ for \<left> and \<right>, the contents of that hand is the text within the tag, 
 \<compDef>: (probably) stands for component definition. it seems \<compDef> and <component> are interchangeable (?)
  id: the id of the component. the common ones we've seen are "room players", "room exits", "room objs", "room desc"
 
-\<compass>: gives us the directions to highlight on the compass with embedded <dir> tags
+\<compass>: gives us the directions to highlight on the compass with embedded \<dir> tags
 
-\<dir>: an available direction on the compass (only embedded within a top level <compass> tag)
+\<dir>: an available direction on the compass (only embedded within a top level \<compass> tag)
  value: the value of the direction (out, down, up, n, s, e, w, ne, se, nw, sw)
