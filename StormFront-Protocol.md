@@ -2,11 +2,11 @@ The basics: StormFront is the client/protocol used for DR2 and GS4. It's loosely
 
 Weird detail: newlines after tags are ignored if the tag is on a line by itself.
 
-==Initial==
+## Initial
 The client sends their key followed by a line break
 Then give it a string contain version info, which in reality I believe is more for statistics server side, so being honest helps Simu.
 
-__ Examples __
+### Examples
 
  Genie (Pro) Client gives: ##/FE: WIZARD  /VERSION:1.0.1.19 /P:WIN_XP /XML##
  Warlock2 gives: ##/FE: WARLOCK /XML##
@@ -14,9 +14,9 @@ __ Examples __
 
 After this, the server sends back two lines (at least it does for DR, if there is different behavior for other games, please let me know) the first of which we display, the second is a Wizard code which we ignore.
 
-==Unsorted XML Tags==
+## Unsorted XML Tags
 
-<mode>: gives id="GAME" or id="CMGR". In standard "GAME" mode, it is ok to buffer text until a newline is received (thus making game-response faster), but in "CMGR" mode, the game widget should act more like a console, displaying text immediately as it's received, and allowing for input.
+\<mode>: gives id="GAME" or id="CMGR". In standard "GAME" mode, it is ok to buffer text until a newline is received (thus making game-response faster), but in "CMGR" mode, the game widget should act more like a console, displaying text immediately as it's received, and allowing for input.
 
 <playerID>: gives the player's (internal?) unique id. This is used by StormFront and Warlock to save server settings in a raw XML file. See more in StormfrontServerSettings
  id: the unique id
