@@ -72,9 +72,9 @@ the text of this tag is the spell being prepared i.e <spell exist="spell">Harm E
 \<right>: contents of the right hand
 
 for \<left> and \<right>, the contents of that hand is the text within the tag, i.e. \<left>a scimitar\</left>
-\<attributes>:
- exist: seems to be some kind of ID
- noun: the noun part of the object
+   attributes:
+     exist: seems to be some kind of ID
+     noun: the noun part of the object
 
 \<clearStream>: empty tag, clears the window, I think.
  id: the window id
