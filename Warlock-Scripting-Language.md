@@ -256,37 +256,40 @@ OR
 
 This sub routine, [[SUB_GET-EXP-VALUE]] will return a numerical value of the experince you request to a variable of your choice. This is the number you see that proceeds /34 when you input the DR exp command. Instructions are commented in the code.
 
-===getstatus===
-<code>getstatus <status type></code><br />
-<code>getStatus</code> saves the status (true or false) to <code><status type></code><br /><br />
-<code>getstatus <variable> <status type></code><br />
-<code>getStatus</code> saves the status (true or false) to <code><variable></code><br /><br />
+### getstatus
+    getstatus <status type>
+
+`getStatus` saves the status (true or false) to `<status type>`
+
+    getstatus <variable> <status type>
+
+`getStatus` saves the status (true or false) to `<variable>`
 
 StatusType's = bleeding | dead | hidden | invisible | joined | kneeling | prone | sitting | standing | stunned | webbed
 
-<pre>
-GetStatus standing
-Echo standing = %standing
-GetStatus AM_I_SITTING sitting
-Echo AM_I_SITTING = %AM_I_SITTING
-exit
-</pre>
 
-===gettime===
+    GetStatus standing
+    Echo standing = %standing
+    GetStatus AM_I_SITTING sitting
+    Echo AM_I_SITTING = %AM_I_SITTING
+    exit
+ 
 
-<code>gettime <variable></code>
+### gettime
 
-<code>gettime</code> Saves the number of 10ths of a second from the start of January 1, 1970 to <code><variable></code>
+    gettime <variable>
+
+`gettime` Saves the number of 10ths of a second from the start of January 1, 1970 to `<variable>`
 
 EG:
-<pre>
-GetTime CURRENTTIME1
-pause 10
-GetTime CURRENTTIME2
-math CURRENTTIME2 subtract %CURRENTTIME1
-ECHO %CURRENTTIME2
-exit
-</pre>
+
+    GetTime CURRENTTIME1
+    pause 10
+    GetTime CURRENTTIME2
+    math CURRENTTIME2 subtract %CURRENTTIME1
+    ECHO %CURRENTTIME2
+    exit
+
 This should return 100 or very close to it.
 
 ===getvital===
