@@ -209,46 +209,49 @@ Adds a delay of `<seconds>` to the end of every roundtime before continuing on w
 
 Caveat: As of the time of this writing it has no impact on the value stored on the server.
 
-===echo===
-<code>echo <text></code>
+### echo
 
-<code>echo</code> prints the text to the screen.
+   echo <text>
 
-===else===
-<code>else <command></code>
+`echo` prints the text to the screen.
 
-<code>else</code> executes <code><command></code> if the last if condition was false.
+### else
+
+    else <command>
+
+`else</code> executes <code><command></code> if the last if condition was false.
 
 Caveat: else cannot contain an action or another if at the time of this writing.
 
-===exit===
-<code>exit</code>
+### exit
 
-<code>exit</code> stops the currently running script.
+    exit
 
-===getcomponent===
-<code>getcomponent <variable> exp <experience name></code><br />
-<code>getcomponent</code> returns the text of the exp requested as seen in the field experience window to <code><variable></code><br /><br />
+`exit` stops the currently running script.
 
-<code><experience name></code> is the full name as seen when you input exp all.<br /><br />
+### getcomponent
 
-<pre>
-SetVariable EXP2CHECK Mechanical Lore
-GetComponent EXPVALUE exp %EXP2CHECK
-If %EXPVALUE > 0 then Echo EXPVALUE = >>>%EXPVALUE%<<<
-If %EXPVALUE < 1 then Echo You're not learning any %EXP2CHECK 
-Exit
-</pre>
+    getcomponent <variable> exp <experience name>
 
-In the above example you get back something like;<br />
-<pre>
-EXP2CHECK = >>>     Mechanical Lore:  567 44% intrigued   <<<<
-</pre>
-''Note the inclusion of the spaces on the front and back of the text string.''<br />
-OR<br /><br />
-<pre>
-You're not learning any Mechanical Lore
-</pre>
+`getcomponent` returns the text of the exp requested as seen in the field experience window to `<variable>`
+
+`<experience name>` is the full name as seen when you input exp all.
+
+    SetVariable EXP2CHECK Mechanical Lore
+    GetComponent EXPVALUE exp %EXP2CHECK
+    If %EXPVALUE > 0 then Echo EXPVALUE = >>>%EXPVALUE%<<<
+    If %EXPVALUE < 1 then Echo You're not learning any %EXP2CHECK 
+    Exit
+
+In the above example you get back something like:
+
+    EXP2CHECK = >>>     Mechanical Lore:  567 44% intrigued   <<<<
+
+**Note the inclusion of the spaces on the front and back of the text string.**
+
+OR
+
+    You're not learning any Mechanical Lore
 
 This sub routine, [[SUB_GET-EXP-VALUE]] will return a numerical value of the experince you request to a variable of your choice. This is the number you see that proceeds /34 when you input the DR exp command. Instructions are commented in the code.
 
