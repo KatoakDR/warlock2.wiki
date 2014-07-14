@@ -1,207 +1,211 @@
-==Warlock Scripting Language==
+# Warlock Scripting Language
+
 We call it WSL for Wizard Scripting Language or Warlock Scripting Language. It's left purposefully ambiguous and could just as easily be Stormfront Scripting Language, but SSL is already taken.
 
-==Overview==
+## Overview
 Our scripting language is based very closely on the language from the Wizard and from StormFront, with some additions from other sources. (Add more stuff here)
 
-==Basics==
+## Basics
 In computing, regular expressions, also referred to as regex or regexp, provide a concise and flexible means for matching strings of text, such as particular characters, words, or patterns of characters. A regular expression is written in a formal language that can be interpreted by a regular expression processor, a program that either serves as a parser generator or examines text and identifies parts that match the provided specification. Warlock is just such a program, [http://www.ultrapico.com/Expresso.htm this link] will provide you with a tool to assist you in understanding and using regex's!
 
-===Commands===
+### Commands
 Most lines consist of a single command with some argument(s). Ex.
-<code>echo Hello, World.</code>
+
+    echo Hello, World.
+
 or
-<code>match testLabel some text that you want to match</code>
+
+    match testLabel some text that you want to match
 
 Commands are not case sensitive, and they can contain variables. Ex.
-<pre>
-setVariable type re
-setVariable exp /matches\s*a\s*(\w+)/
-setVariable number /-?(\d+)(\.\d+)?/
-match%type wordLabel %exp
-match%type numberLabel %number
-matchwait
-</pre>
 
-===Variables===
+    setVariable type re
+    setVariable exp /matches\s*a\s*(\w+)/
+    setVariable number /-?(\d+)(\.\d+)?/
+    match%type wordLabel %exp
+    match%type numberLabel %number
+    matchwait
+
+### Variables
+
 You can use variables within any line. Variables start with "%" or "$", such as "%foo" or they are enclosed in them such as "%foo%". Always use the latter form when you want to give some text or concatenate variables, such as "%foo%World.". If "%foo" is set to "Hello," that would result in "Hello,World." Ex.
-<pre>
-setVariable target World
-setVariable var target
-echo Hello, %target%.
-echo Hello, %(%var).
-</pre>
-Both would display "Hello, World."
+
+    setVariable target World
+    setVariable var target
+    echo Hello, %target%.
+    echo Hello, %(%var).
+
+Both echo statements would display "Hello, World."
 
 Variables can contain any characters. The first form given above ends the variable name on "%", "$", whitespace, "(", and ")". The second form can contain those characters, but "(", and ")" must be escaped with a backslash. We recommend only using A-Z, a-z, 0-9, and _, but for compatibility we allow symbols as well.
 
-'''Concatenating variables:'''
+#### Concatenating variables:
+
 Sooner or later you’re going to want to do this and understanding the value as well as how to do it is important. With WSL there is no way to build an array, however you can build a poor mans array with inventive use of the “counter” and the concatenation of variables!
 
 Suppose you want to cycle through a list and act on every item in the list? This [[Concatenating Variables|example]] will demonstrate the concept.
 
-===Labels===
-You can start any line with a name follow by a ":" to label that line. On any like preceding or following that line, you can "goto" that line. Ex.
-<pre>
-goto myLabel
-echo No!!
+### Labels
 
-myLabel:
-echo I hope you find this example useful
-</pre>
+You can start any line with a name follow by a ":" to label that line. On any like preceding or following that line, you can "goto" that line. Ex.
+
+    goto myLabel
+    echo No!!
+    
+    myLabel:
+    echo I hope you find this example useful
 
 The first line will cause the execution of the script to jump to the 3rd line "myLabel:" and the execution will continue with the echo.
 
 
 Labels may contain any character other than ':' (colon). To keep anyone who looks at your script from getting a headache though, please try and stick to letters, numbers, and underscores. Although labels can contain % and $, they wont dereference variables. So if you had a variable "box" with the value "thing" and a label "%box:", the label wont evaluate to "thing". You can still use variables in gotos, or matches however and they will be dereferenced before the lookup.
 
-===Functions===
-Functions are very much like labels. They are defined by labels, but instead of using "goto" to jump to them, you use "gosub". "gosub" can be passed any number of arguments, which will be stored in "$1", "$2", etc with the entire list being stored in "$0". "return" brings execution back to the command after you called the function. Ex.
-<pre>
-gosub printHello World
-echo Good-bye
-exit
+### Functions
 
-printHello:
-echo Hello, $1$.
-return
-</pre>
+Functions are very much like labels. They are defined by labels, but instead of using "goto" to jump to them, you use "gosub". "gosub" can be passed any number of arguments, which will be stored in "$1", "$2", etc with the entire list being stored in "$0". "return" brings execution back to the command after you called the function. Ex.
+
+    gosub printHello World
+    echo Good-bye
+    exit
+    
+    printHello:
+    echo Hello, $1$.
+    return
 
 The result of this would be "Hello, World." followed by "Good-bye".
 
-'''IMPORTANT''' See NOTE under [[#Matchre|Matchre]]
+**IMPORTANT** See NOTE under [[#Matchre|Matchre]]
 
-===Local Variables===
+### Local Variables
 Variables that start with "$" are treated as local variables. Any local variables you create or change only have effect within the local scope. The scope is defined to be within the current function. (More about functions later.) Ex.
-<pre>
-setLocalVariable 1 foo
-gosub testing bar
-echo The value in 1 is $1
-exit
-testing:
-echo The value in 1 is $1
-return
-</pre>
+
+    setLocalVariable 1 foo
+    gosub testing bar
+    echo The value in 1 is $1
+    exit
+    testing:
+    echo The value in 1 is $1
+    return
 
 They output of this sequence would be "The value in 1 is bar" followed by "The value in 1 is foo".
 
-===Conditionals===
+### Conditionals
+
 Sometimes you need to know whether a condition is true before deciding what to do. The if/then/else construct allows you to do this. It's done in the form: <code>if <condition> then <expression></code>. Any subsequent command starting with "else" will be executed on if the "if" condition evaluates to false. Ex.
-<pre>
-if %roomplayers contains "Eanur" then put say Hello, Eanur
-else put say I really wish Eanur were here.
-</pre>
 
-===Actions===
+    if %roomplayers contains "Eanur" then put say Hello, Eanur
+    else put say I really wish Eanur were here.
+
+### Actions
 Actions are commands that are execute whenever their text matches the output from the server. They are given in the form: action <expression> when <text>. You can remove an action with "action remove <text>" and remove all actions with "action clear". Ex.
-<pre>
-action gosub sayHello when hello
-action gosub sayGoodbye when good-bye
 
-waitfor quit
+    action gosub sayHello when hello
+    action gosub sayGoodbye when good-bye
+    
+    waitfor quit
+    
+    sayHello:
+    action remove hello
+    put say Hello.
+    return
+    
+    sayGoodbye:
+    action remove good-bye
+    put say Good-bye.
+    return
 
-sayHello:
-action remove hello
-put say Hello.
-return
+**NOTE:** My experience with Warlock informs me that using gosub or goto from an action command is not a 100% proposition. I’m not versed in the engines code and I can't tell you why technically. I have used WSL scripts since July of 2008. The script above will always work, it’s sitting there doing nothing but waiting until it sees “quit”. However if you are trying to say “hello” when someone or some thing (theres a difference) says it and your in the middle of juggling or some other activity I would suggest the following…
 
-sayGoodbye:
-action remove good-bye
-put say Good-bye.
-return
-</pre>
+    SetVariable JUGGLIES balls
+    SetVariable HELLO FALSE
+    SetVariable GOODBYE FALSE
+    
+    action SetVariable HELLO TRUE when says, hello
+    action SetVariable GOODBYE TRUE when says, good-bye
+    
+    GoTo JUGGLE
+    
+    JUGGLEW:
+    Pause
+    JUGGLE:
+    Match NO-BALLS referring to
+    Match TALK-RESET roundtime
+    Matchre JUGGLEW /^Sorry,|\.\.\.wait/i
+    put juggle my %JUGGLIES
+    If %HELLO = “TRUE” then instant put say Hello
+    If %GOODBYE = “TRUE” then instant put say Good-bye
+    MatchWait
+    
+    TALK-RESET:
+    SetVariable HELLO FALSE
+    SetVariable GOODBYE FALSE
+    GoTo JUGGLE
+    
+    NO-BALLS:
+    ECHO You have no %JUGGLIES to juggle with!
+    Exit
 
-'''NOTE:''' My experience with Warlock informs me that using gosub or goto from an action command is not a 100% proposition. I’m not versed in the engines code and I can't tell you why technically. I have used WSL scripts since July of 2008. The script above will always work, it’s sitting there doing nothing but waiting until it sees “quit”. However if you are trying to say “hello” when someone or some thing (theres a difference) says it and your in the middle of juggling or some other activity I would suggest the following…
+## Command List
 
-<pre>
-SetVariable JUGGLIES balls
-SetVariable HELLO FALSE
-SetVariable GOODBYE FALSE
+### action
 
-action SetVariable HELLO TRUE when says, hello
-action SetVariable GOODBYE TRUE when says, good-bye
+`action <command> when <regex>`
 
-GoTo JUGGLE
+Executes `<command>` whenever text matched by `<regex>` is received.
 
-JUGGLEW:
-Pause
-JUGGLE:
-Match NO-BALLS referring to
-Match TALK-RESET roundtime
-Matchre JUGGLEW /^Sorry,|\.\.\.wait/i
-put juggle my %JUGGLIES
-If %HELLO = “TRUE” then instant put say Hello
-If %GOODBYE = “TRUE” then instant put say Good-bye
-MatchWait
-
-TALK-RESET:
-SetVariable HELLO FALSE
-SetVariable GOODBYE FALSE
-GoTo JUGGLE
-
-NO-BALLS:
-ECHO You have no %JUGGLIES to juggle with!
-Exit
-</pre>
-
-==Command List==
-
-===action===
-<code>action <command> when <regex></code>
-
-Executes <code><command></code> whenever text matched by <code><regex></code> is received.
-
-<code>action remove <regex></code>
+   action remove <regex>
 
 Removes the action with the text <code><regex></code>.
 
-<code>action clear</code>
+    action clear
 
 Removes all of the actions.
 
-===counter===
-<code>counter <operator> <argument></code>
+### counter
 
-The operand for <code>counter</code> is always %c.
+    counter <operator> <argument>
+
+The operand for `counter` is always %c.
 
 Operators:
 
-*set - Sets the operand to the argument. Ex. <code>counter set 10</code> Results in <code>%c = 10</code>
-*add - Adds the argument to the operand. Ex. <code>counter add 5</code> Results in <code>%c = 15</code>
-*subtract - Subracts the argument from the operand. Ex. <code>counter subtract 3</code> Results in <code>%c = 12</code>
-*multiply - Multiplies the operand by the argument. Ex. <code>counter multiply 6</code> Results in <code>%c = 72</code>
-*divide - Divides the operand by the argument. Ex. <code>counter divide 5</code> Results in <code>%c = 14</code>
-*modulus - Divides the operand by the argument, and stores the remainer in the operand. Ex. <code>counter modulus 8</code> Results in <code>%c = 6</code>
-*log - Takes the log with the base provided by the argument (default 10) or the operand.
-*ln - Takes the natural log of the operand.
+* set - Sets the operand to the argument. Ex. <code>counter set 10</code> Results in <code>%c = 10</code>
+* add - Adds the argument to the operand. Ex. <code>counter add 5</code> Results in <code>%c = 15</code>
+* subtract - Subracts the argument from the operand. Ex. <code>counter subtract 3</code> Results in <code>%c = 12</code>
+* multiply - Multiplies the operand by the argument. Ex. <code>counter multiply 6</code> Results in <code>%c = 72</code>
+* divide - Divides the operand by the argument. Ex. <code>counter divide 5</code> Results in <code>%c = 14</code>
+* modulus - Divides the operand by the argument, and stores the remainer in the operand. Ex. <code>counter modulus 8</code> Results in <code>%c = 6</code>
+* log - Takes the log with the base provided by the argument (default 10) or the operand.
+* ln - Takes the natural log of the operand.
 
-<pre>
-SUB_RUNTIME:
-Counter set %t
-Counter divide 60
-SetVariable RUNTIME %c
-ECHO *****************************
-ECHO Running for %RUNTIME% minutes.
-ECHO *****************************
-Return
-</pre>
+    SUB_RUNTIME:
+    Counter set %t
+    Counter divide 60
+    SetVariable RUNTIME %c
+    ECHO *****************************
+    ECHO Running for %RUNTIME% minutes.
+    ECHO *****************************
+    Return
 
 Also see; [[#MATH]] (Math handles operations on user created variables)
 
-===debug===
-<code>debug <numeric value (1 - 3)></code>
+### debug
+
+    debug <numeric value (1 - 3)>
 
 Echos varying levels of your script to screen starting with just setvariables and going up to every line executed. Use with caution, screen scroll becomes horrific in larger scripts!
 
-===delay===
-<code>delay <seconds></code>
+### delay
 
-Adds a delay of <code><seconds></code> to the end of every roundtime before continuing on with the next command. Can be a fraction of a second as in <code>delay 0.5</code>.  '''As of sometime in Feb 2013 this appears to be bugged, will stall the script if used. '''
+    delay <seconds>
 
-===deleteVariable===
-<code>deleteVariable <variableName></code>
+Adds a delay of `<seconds>` to the end of every roundtime before continuing on with the next command. Can be a fraction of a second as in `delay 0.5`.  **As of sometime in Feb 2013 this appears to be bugged, will stall the script if used.**
 
-<code>deleteVariable</code> removes the value stored in <code>%variableName</code>.
+### deleteVariable
+
+    deleteVariable <variableName>
+
+`deleteVariable` removes the value stored in `%variableName`.
 
 Caveat: As of the time of this writing it has no impact on the value stored on the server.
 
