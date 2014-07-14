@@ -97,6 +97,7 @@ Sometimes you need to know whether a condition is true before deciding what to d
     else put say I really wish Eanur were here.
 
 ### Actions
+
 Actions are commands that are execute whenever their text matches the output from the server. They are given in the form: action <expression> when <text>. You can remove an action with "action remove <text>" and remove all actions with "action clear". Ex.
 
     action gosub sayHello when hello
@@ -155,7 +156,7 @@ Executes `<command>` whenever text matched by `<regex>` is received.
 
    action remove <regex>
 
-Removes the action with the text <code><regex></code>.
+Removes the action with the text `<regex>`.
 
     action clear
 
