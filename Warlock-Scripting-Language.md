@@ -175,9 +175,11 @@ Operators:
 * subtract - Subracts the argument from the operand. Ex. <code>counter subtract 3</code> Results in <code>%c = 12</code>
 * multiply - Multiplies the operand by the argument. Ex. <code>counter multiply 6</code> Results in <code>%c = 72</code>
 * divide - Divides the operand by the argument. Ex. <code>counter divide 5</code> Results in <code>%c = 14</code>
-* modulus - Divides the operand by the argument, and stores the remainer in the operand. Ex. <code>counter modulus 8</code> Results in <code>%c = 6</code>
+* modulus - Divides the operand by the argument, and stores the remainder in the operand. Ex. <code>counter modulus 8</code> Results in <code>%c = 6</code>
 * log - Takes the log with the base provided by the argument (default 10) or the operand.
 * ln - Takes the natural log of the operand.
+
+Example:
 
     SUB_RUNTIME:
     Counter set %t
@@ -220,7 +222,7 @@ Caveat: As of the time of this writing it has no impact on the value stored on t
 
     else <command>
 
-`else</code> executes <code><command></code> if the last if condition was false.
+`else` executes `<command>` if the last if condition was false.
 
 Caveat: else cannot contain an action or another if at the time of this writing.
 
@@ -257,6 +259,7 @@ OR
 This sub routine, [[SUB_GET-EXP-VALUE]] will return a numerical value of the experince you request to a variable of your choice. This is the number you see that proceeds /34 when you input the DR exp command. Instructions are commented in the code.
 
 ### getstatus
+
     getstatus <status type>
 
 `getStatus` saves the status (true or false) to `<status type>`
@@ -292,115 +295,119 @@ EG:
 
 This should return 100 or very close to it.
 
-===getvital===
-<code>getvital <Vital Name></code><br />
-<code>getvital</code> saves the vital value to <Vital Name><br /><br />
-<code>getvital <Variable> <Vital Name></code><br />
-<code>getvital</code> saves the vital value to <variable><br />
+### getvital
+
+    getvital <Vital Name>
+
+`getvital` saves the vital value to `<Vital Name>`
+
+    getvital <Variable> <Vital Name>
+
+`getvital` saves the vital value to `<variable>`
 
 Vital Name's = health | mana | stamina | spirit | concentration
 
-<pre>
-GetVital health
-Echo health = %health
-GetVital MYHEALTH health
-Echo MYHEALTH = %MYHEALTH
-GetVital mana
-Echo mana = %mana
-GetVital MYMANA mana
-Echo MYMANA = %MYMANA
-GetVital stamina
-Echo stamina = %stamina
-GetVital MYSTAMINA stamina
-Echo MYSTAMINA = %MYSTAMINA
-GetVital spirit
-Echo spirit = %spirit
-GetVital MYSPIRIT spirit
-Echo MYSPIRIT = %MYSPIRIT
-GetVital concentration
-Echo spirit = %concentration
-GetVital MYCONCENTRATION concentration
-Echo MYCONCENTRATION = %MYCONCENTRATION 
-exit
-</pre>
+    GetVital health
+    Echo health = %health
+    GetVital MYHEALTH health
+    Echo MYHEALTH = %MYHEALTH
+    GetVital mana
+    Echo mana = %mana
+    GetVital MYMANA mana
+    Echo MYMANA = %MYMANA
+    GetVital stamina
+    Echo stamina = %stamina
+    GetVital MYSTAMINA stamina
+    Echo MYSTAMINA = %MYSTAMINA
+    GetVital spirit
+    Echo spirit = %spirit
+    GetVital MYSPIRIT spirit
+    Echo MYSPIRIT = %MYSPIRIT
+    GetVital concentration
+    Echo spirit = %concentration
+    GetVital MYCONCENTRATION concentration
+    Echo MYCONCENTRATION = %MYCONCENTRATION 
+    exit
 
-===gosub===
-<code>gosub <label> <argument1> <argument2> .. <argumentN></code>
+### gosub
 
-<code>gosub</code> goes to the <code><label></code> and stores the first argument in <code>$1</code>, the second in <code>$2</code>, etc, and the entire list in <code>$0</code>.
+    gosub <label> <argument1> <argument2> .. <argumentN>
+
+`gosub` goes to the `<label>` and stores the first argument in `$1`, the second in `$2`, etc, and the entire list in `$0`.
 
 If you want to pass multi word variables enclose them in quotes.
 
-EG;
-<pre>
-GoSub SUB_TEST oneword "two words" "three long words" anotherword
-Exit
+EG:
 
-SUB_TEST:
-ECHO $0
-ECHO $1
-ECHO $2
-ECHO $3
-ECHO $4
-return
+    GoSub SUB_TEST oneword "two words" "three long words" anotherword
+    Exit
 
-$0 = oneword "two words" "three long words" anotherword
-$1 = oneword
-$2 = two words
-$3 = three long words
-$4 = anotherword
-</pre>
+    SUB_TEST:
+    ECHO $0
+    ECHO $1
+    ECHO $2
+    ECHO $3
+    ECHO $4
+    return
 
-When the function returns, all local variables are reverted to the values they contained before the <code>gosub</code>.
+$0 = oneword "two words" "three long words" anotherword 
+$1 = oneword 
+$2 = two words 
+$3 = three long words 
+$4 = anotherword 
+
+When the function returns, all local variables are reverted to the values they contained before the `gosub`.
 
 [[Example:Multi-Nested GoSub]]
 
-===goto===
-<code>goto <label></code>
+### goto
 
-<code>goto</code> moves execution to <code><label></code>.
+    goto <label>
 
-===if===
-<code>if <condition> then <command></code>
+`goto` moves execution to `<label>`.
 
-<code>if</code> executes the <code><command></code> only when <code><condition></code> is true.
+### if
 
-<code><condition></code> can be:
-*<code><value> = <value></code> - is true when both values are equivalent. Ex. <code>if %c = 5 then ...</code> Alias: ==
-*<code><value> <> <value></code> - is true when both values are not equivalent. Ex. <code>if %c <> 5 then ...</code> Alias: !=
-*<code><value> > <value></code> - is true when the first value is greater than the second value. Ex. <code>if %c > 5 then ...</code>
-*<code><value> >= <value></code> - is true when the first value is greater than or equal to the second value. Ex. <code>if %c >= 5 then ...</code>
-*<code><value> < <value></code> - is true when the first value is less than the second value. Ex. <code>if %c < 5 then ...</code>
-*<code><value> <= <value></code> - is true when the first value is less than or equal to the second value. Ex. <code>if %c <= 5 then ...</code>
-*<code><condition> || <condition></code> - is true when either condition is true. Ex. <code>if %c > 5 || $1 = "try" then ...</code> Alias: or
-*<code><condition> && <condition></code> - is true when both conditions are true. Ex. <code>if %c > 5 && $1 = "require" then ...</code> Alias: and
-*<code><string> contains <string></code> - is true when the second string is a substring of the first string. Ex. <code>if %roomexits contains "east" then put east</code> Alias: indexof
-*<code><string> containsre <string></code> - is true when the second string is a substring of the first string as expressed in a regular expression. <code>If %roomexits containsre "\beast|\bwest" then put search</code>
-*<code>!<value></code> - is true when value is false. Ex. <code>if !%happy then put say I'm so unhappy.</code> Alias: not
-*<code>exists <variable></code> - is true when the variable exists. Ex. <code>if exists %mood then put say I'm in a mood.</code>
+if <condition> then <command></code>
+
+`if` executes the `<command>` only when `<condition>` is true.
+
+`<condition>` can be:
+* `<value> = <value>` - is true when both values are equivalent. Ex. `if %c = 5 then ...` Alias: ==
+* `<value> <> <value>` - is true when both values are not equivalent. Ex. `if %c <> 5 then ...` Alias: !=
+* `<value> > <value>` - is true when the first value is greater than the second value. Ex. `if %c > 5 then ...`
+* `<value> >= <value>` - is true when the first value is greater than or equal to the second value. Ex. `if %c >= 5 then ...`
+* `<value> < <value>` - is true when the first value is less than the second value. Ex. `if %c < 5 then ...`
+* `<value> <= <value>` - is true when the first value is less than or equal to the second value. Ex. `if %c <= 5 then ...`
+* `<condition> || <condition>` - is true when either condition is true. Ex. `if %c > 5 || $1 = "try" then ...` Alias: or
+* `<condition> && <condition>` - is true when both conditions are true. Ex. `if %c > 5 && $1 = "require" then ...` Alias: and
+* `<string> contains <string>` - is true when the second string is a substring of the first string. Ex. `if %roomexits contains "east" then put east` Alias: indexof
+* `<string> containsre <string>` - is true when the second string is a substring of the first string as expressed in a regular expression. `If %roomexits containsre "\beast|\bwest" then put search`
+* `!<value>` - is true when value is false. Ex. `if !%happy then put say I'm so unhappy.` Alias: not
+* `exists <variable>` - is true when the variable exists. Ex. `if exists %mood then put say I'm in a mood.`
 If NOT - Here are some examples of using not.
-*<code>If %monstercount != 0 then echo Monsters in the room!</code>
-*<code>If not (%monstercount = 0) then echo Monsters in the room!</code>
-*<code>If not (%MyVar contains "a word") then echo %MyVar does not have the string "a word" in it.</code>
-*<code>If not (%MyVar containsre "\d+") then echo %MyVar doesn't have any numbers in it.</code>
-*<code>If (not (%rhand contains "broadsword") || not (%rhand contains "scimitar")) && %lhand contains "shield" then echo I don't have a broadsword or a scimitar in my right hand, but I've got my shield in my left hand.</code>
-*<code>If not (%rhand containsre "broadsword|scimitar") && %lhand contains "shield" then echo I don't have a broadsword or a scimitar in my right hand, but I've got my shield in my left hand.</code>
-<pre>
-SetVariable WEAPON broadsword
-SetVariable WIELD-STR wield my %WEAPON
-If (%WIELD-STR containsre "(left|LEFT)" && %lhand contains %WEAPON) || (not (%WIELD-STR containsre "(left|LEFT)") && %rhand contains %WEAPON) then GoSub SUB_ECHO1
-else ECHO You have a %WEAPON in your right hand.
-exit
+* `If %monstercount != 0 then echo Monsters in the room!`
+* `If not (%monstercount = 0) then echo Monsters in the room!`
+* `If not (%MyVar contains "a word") then echo %MyVar does not have the string "a word" in it.`
+* `If not (%MyVar containsre "\d+") then echo %MyVar doesn't have any numbers in it.`
+* `If (not (%rhand contains "broadsword") || not (%rhand contains "scimitar")) && %lhand contains "shield" then echo I don't have a broadsword or a scimitar in my right hand, but I've got my shield in my left hand.`
+* `If not (%rhand containsre "broadsword|scimitar") && %lhand contains "shield" then echo I don't have a broadsword or a scimitar in my right hand, but I've got my shield in my left hand.`
 
-SUB_ECHO1:
-ECHO Your right hand does not contain %WEAPON
-return
-</pre>
+    SetVariable WEAPON broadsword
+    SetVariable WIELD-STR wield my %WEAPON
+    If (%WIELD-STR containsre "(left|LEFT)" && %lhand contains %WEAPON) || (not (%WIELD-STR containsre "(left|LEFT)") && %rhand contains %WEAPON) then GoSub SUB_ECHO1
+    else ECHO You have a %WEAPON in your right hand.
+    exit
+    
+    SUB_ECHO1:
+    ECHO Your right hand does not contain %WEAPON
+    return
 
-===if_#===
-<code>if_# <command></code>
+### if_#
 
-<code>if_0</code> - <code>if_9</code> execute <code><command></code> if the variable associated with that number, <code>%0</code> - <code>%9</code> is set.
+    if_# <command>
+
+`if_0` - `if_9` execute `<command>` if the variable associated with that number, `%0` - `%9` is set.
 
 ===instant===
 <code>instant <command></code>
