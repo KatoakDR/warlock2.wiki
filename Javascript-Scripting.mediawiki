@@ -8,9 +8,9 @@ If you've become accustom to using the [[WSL_Scripting_Language|Warlock Scriptin
 ===Javascript Tutorials===
 If you're unfamiliar with Javascript, and would like a general tutorial (not Warlock-oriented), we recommend any of the following links:
 *[http://www.w3schools.com/js/default.asp W3Schools Javascript Tutorial]
-*[http://www.webmonkey.com/webmonkey/programming/javascript/tutorials/jstutorial_index.html Javascript Crash Course]
+*[http://www.webmonkey.com/2010/02/javascript_tutorial/ Thau's Javascript Tutorial]
 
-Note that some of these tutorials are browser-based, but the language basics are all the same.
+Note that some of the information is browser-based, but the language basics are all the same.
 
 ===WSL Primer===
 It would be best to understand all of the concepts in the [[WSL_Scripting_Language|Warlock Scripting Language]] if you want to understand all that's available to you in Javascript, as some of the more advanced concepts (match/matchWait, actions) are also available in Javascript.
