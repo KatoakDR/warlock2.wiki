@@ -45,8 +45,8 @@ Termination - 0x0a Hex Values ends server->client comm
 * M - Asks the server for a list of games
 * N - Asks server for game capabilities
 * G - Tells the server what game you want, server responds with some details
-* C - Asks the server for a list of charactors specifically, other stuff included
-* L - Tells the server you want to play a charactor, server responds with connection info
+* C - Asks the server for a list of characters specifically, other stuff included
+* L - Tells the server you want to play a character, server responds with connection info
 * F - (Unknown) SGE Sends it... Server response: NORMAL
 * B - (Unknown) zMUD Sends it... Server response: UNKNOWN
 * P - (Unknown) SGE Sends it w/ gamecode.. Server response: ?God knows what?
@@ -173,7 +173,9 @@ Server Responds with 3+(2xn) details:
 2. Number of Character Slots Available
 3. Unknown
 4. Unknown
+
 Repeat the next two for each character
+
 5. Character Code
 6. Character Name
 
