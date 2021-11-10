@@ -633,23 +633,23 @@ Caveat: As of the time this was written, we do not store variables on the server
 
 ## Predefined Variables
 
-*%t - variable used by the timer
-*%c - variable used by <code>count</code>
-*%s - variable modified by <code>save</code>
-*%r - variable modified by <code>random</code>
-*%rt - time remaining on the roundtime
-*%roundtime - alias to %rt
-*%monstercount - contains the number of monster-bold things in the room, that includes monsters, familiars, dead monsters, alfar avengers, etc. You must have monsterBold set for this to work. If it's not set, this will always be 0.
-*%rhand - contents of the right hand (returns "Empty" if nothing in hand)
-*%lhand - contents of the left hand (returns "Empty" if nothing in hand)
-*%spell - spell currently being prepared (returns "None" if no spell is being prepared)
-*%roomdesc - description of current room (maybe room last looked at)
-*%roomexits - room exits
-*%roomplayers - uh, players in the room (the expression [If %roomplayers = " "] is true if there are no players visible in the room)
-*%roomobjects - you know... stuff on the ground and also critters in the room.
-*%roomtitle - As of 3/11/10 if the room title is [Crossing Bank] this will return (without the quotes) "Room - Crossing Bank"
-*%lastcommand - The last command sent to the server
-*%character - The named of the current character you're playing.
+* %t - variable used by the timer
+* %c - variable used by <code>count</code>
+* %s - variable modified by <code>save</code>
+* %r - variable modified by <code>random</code>
+* %rt - time remaining on the roundtime
+* %roundtime - alias to %rt
+* %monstercount - contains the number of monster-bold things in the room, that includes monsters, familiars, dead monsters, alfar avengers, etc. You must have monsterBold set for this to work. If it's not set, this will always be 0.
+* %rhand - contents of the right hand (returns "Empty" if nothing in hand)
+* %lhand - contents of the left hand (returns "Empty" if nothing in hand)
+* %spell - spell currently being prepared (returns "None" if no spell is being prepared)
+* %roomdesc - description of current room (maybe room last looked at)
+* %roomexits - room exits
+* %roomplayers - uh, players in the room (the expression [If %roomplayers = " "] is true if there are no players visible in the room)
+* %roomobjects - you know... stuff on the ground and also critters in the room.
+* %roomtitle - As of 3/11/10 if the room title is [Crossing Bank] this will return (without the quotes) "Room - Crossing Bank"
+* %lastcommand - The last command sent to the server
+* %character - The named of the current character you're playing.
 
 <pre>
 [Mistwood Forest, Treetop]
