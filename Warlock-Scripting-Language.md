@@ -411,18 +411,21 @@ Example:
 
 `if_0` - `if_9` execute `<command>` if the variable associated with that number, `%0` - `%9` is set.
 
-===instant===
-<code>instant <command></code>
+### instant
+
+    instant <command>
 
 This will bypass the normal checks on a command, so that it can happen during RT.
 
-<pre>instant put I don't care if this happens during RT</pre>
+    instant put I don't care if this happens during RT
 
-===match===
-<code>match <label> <text></code>
+### match
 
-Sets some text to match output against for the next <code>matchwait</code>. When there is a match, execution is restarted at <code>&lt;label&gt;</code>. Ex.
-<pre>
+    match <label> <text>
+
+Sets some text to match output against for the next <code>matchwait</code>. When there is a match, execution is restarted at `&lt;label&gt;`. Ex.
+
+```
 match rt Roundtime
 match error referring
 put juggle balls
@@ -435,12 +438,13 @@ exit
 
 error:
 exit
-</pre>
+```
 
-===matchre===
-<code>match <label> <regex></code>
+### matchre
 
-This follows very closely to <code>match</code>, except rather than matching with text, it matches with a regular expression. For constructing regular expressions, please see [http://java.sun.com/j2se/1.5.0/docs/api/java/util/regex/Pattern.html Java Patterns]. They must be given in the form: <code>/text to match/</code> with an optional trailing i for case insensitive patterns. You may find downloading and useing [http://www.ultrapico.com/Expresso.htm this tool] of high value in attempting to understand and trouble shoot regular expressions.
+    matchre <label> <regex>
+
+This follows very closely to `match`, except rather than matching with text, it matches with a regular expression. For constructing regular expressions, please see [http://java.sun.com/j2se/1.5.0/docs/api/java/util/regex/Pattern.html Java Patterns]. They must be given in the form: <code>/text to match/</code> with an optional trailing i for case insensitive patterns. You may find downloading and useing [http://www.ultrapico.com/Expresso.htm this tool] of high value in attempting to understand and trouble shoot regular expressions.
 
 The matched groups from regular expressions are stored in the variables $0, $1, etc. $0 is the entire match, $1 is the first group, etc. See the page on Java Patterns for more information about groups.
 
@@ -470,12 +474,12 @@ ECHO ~~~ Match Failed MOVE2NEW-ROOM:
 GoTo GET-MOVE-DIR
 </pre>
 
-===matchwait===
+### matchwait
 <code>matchwait <timeout></code>
 
 <code>matchwait</code> waits until one of the <code>match</code>es matches some text. An optional argument of timeout will force the matchwait to stop waiting after the given number of seconds and continue execution.
 
-===math===
+### math
 <code>math <operand> <operator> <argument></code>
 
 <code>math</code> is identical to <code>counter</code>, except the result is stored in <code><operand></code> rather than <code>%c</code>.
@@ -514,7 +518,7 @@ Else put retreat
 return
 </pre>
 
-===move===
+### move
 <code>move <direction></code>
 
 <code>move</code> is equivalent to <code>put <direction></code> followed by <code>nextroom</code>.
@@ -547,87 +551,87 @@ SUB_RETURN:
 return
 </pre>
 
-===nextroom===
+### nextroom
 <code>nextroom</code>
 
 <code>nextroom</code> waits for a signal the your character has moved into a new room.
 
-===pause===
+### pause
 <code>pause <time></code>
 
 <code>pause</code> waits the specified period of time, and then continues waiting until the current roundtime has expired. <code><time></code> is an optional parameter and if omitted, <code>pause</code> waits for 1 second.
 
-===playsound===
+### playsound
 <code>playsound <sound></code>
 <code>playsound</code> plays a sound file contained in the same directory as the script. Types of sound files supported depends on platform. WAV's are usually the best bet.
 
-===put===
+### put
 <code>put <text></code>
 
 <code>put</code> sends <code><text></code> to the server.
 
 caveat: If you "put .scriptname", it will run the script "scriptname" and exit the current running script. This is for backwards compatibility with how stormfront does things. If you want to run the scripts concurrently, see the Run command.
 
-===random===
+### random
 <code>random <min> <max></code>
 
 <code>random</code> sets <code>%r</code> to a random value between <code><min></code> and <code><max></code> inclusive.
 
-===return===
+### return
 <code>return</code>
 
 <code>return</code> takes execution back to where it was before the function was called. The state of local variables is returned to what it was before the function was called.
 
-===run===
+### run
 <code>run <script name></code>
 
 <code>run</code> will attempt to run <code>script name</code> as a script. It is similar to using <code>put .<script name></code> except run will leave the current script active whereas using put would cancel the current running script in favor for the new one.
 
-===save===
+### save
 <code>save <value></code>
 
 <code>save</code> stores <code><value></code> into <code>%s</code>.
 
-===setLocalVariable===
+### setLocalVariable
 <code>setLocalVariable <variableName> <value></code>
 
 Exactly the same as setVariable, except works on local variables rather than global variables.
 
-===setVariable===
+### setVariable
 <code>setVariable <variableName> <value></code>
 
 <code>setVariable</code> stores <code><value></code> into <code><variableName></code>.
 
-Caveat: As of the time this was written, we did not store variables on the server.
+Caveat: As of the time this was written, we do not store variables on the server.
 
-===shift===
+### shift
 <code>shift</code>
 
 <code>shift</code> removes the first argument and moves all of the others down one place. <code>%2</code> becomes <code>%1</code>, etc.
 
 <code>shift local</code> does the same thing to $1, $2, etc. instead of %1, %2, etc.
 
-===timer===
+### timer
 <code>timer (start|stop|clear) (optional variable)</code>
 
 <code>timer</code> uses <code>%t</code> to keep track of elapsed time, unless a variable is specified. <code>start</code> begins/resumes the timer. <code>stop</code> pauses the timer. <code>clear</code> resets the timer to 0.
 
-===wait===
+### wait
 <code>wait</code>
 
 <code>wait</code> halts execution until a prompt is received.
 
-===waitfor===
+### waitfor
 <code>waitfor <text></code>
 
 <code>waitfor</code> halts execution until <code><text></code> is received.
 
-===waitforre===
+### waitforre
 <code>waitforre <regex></code>
 
 <code>waitforre</code> is identical to <code>waitfor</code> except it takes a regular expression and the groups are stored like <code>matchre</code>.
 
-==Predefined Variables==
+## Predefined Variables
 
 *%t - variable used by the timer
 *%c - variable used by <code>count</code>
