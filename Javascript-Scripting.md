@@ -1,24 +1,25 @@
-{{RTOC}}
+## Overview
 
-==Overview==
 If you've become accustom to using the [[WSL_Scripting_Language|Warlock Scripting Language]], but want more power, then Javascript is the way to go. It has all the features of a object-oriented scripting language, and provides all the same functionality that a standard script offers as well, making it a very powerful (and superior) alternative.
 
-==Basics==
+## Basics
 
-===Javascript Tutorials===
+### Javascript Tutorials
+
 If you're unfamiliar with Javascript, and would like a general tutorial (not Warlock-oriented), we recommend any of the following links:
-*[http://www.w3schools.com/js/default.asp W3Schools Javascript Tutorial]
-*[http://www.webmonkey.com/2010/02/javascript_tutorial/ Thau's Javascript Tutorial]
+* [http://www.w3schools.com/js/default.asp W3Schools Javascript Tutorial]
+* [http://www.webmonkey.com/2010/02/javascript_tutorial/ Thau's Javascript Tutorial]
 
 Note that some of the information is browser-based, but the language basics are all the same.
 
-===WSL Primer===
+### WSL Primer
 It would be best to understand all of the concepts in the [[WSL_Scripting_Language|Warlock Scripting Language]] if you want to understand all that's available to you in Javascript, as some of the more advanced concepts (match/matchWait, actions) are also available in Javascript.
 
-==Javascript API==
+## Javascript API
 Warlock pre-defines several special variables and lists that are usable by your script for retrieving data from the game, performing game-related functions, and other misc. utilities.
 
-===The "arguments" array===
+### The "arguments" array
+
 Arguments passed to your script via the entry in Warlock are put into this array. It is a basic Javascript array, so you can loop through it and access it like a normal array, i.e.:
 <pre>
 for (i in arguments) {
@@ -28,7 +29,8 @@ for (i in arguments) {
 }
 </pre>
 
-===The "script" object===
+### The "script" object
+
 The script object is basically a 1-to-1 mapping of functions from the [[WSL_Scripting_Language|Warlock Scripting Language]]. In general, the syntax is exactly what you would expect.
 For example, in WSL you might have the following script:
 <pre>
@@ -50,55 +52,26 @@ script.pause(5);
 script.echo("Spell has been cast!");
 </pre>
 
-====Basic Command Table====
+### Basic Command Table
 This table shows the mapping from a 1 line WSL example to a Javascript example
 {| class="wikitable"
-|-
-! WSL Example
-! Javascript equivalent
-|-
-| <code>put 'Hello</code>
-| <code>script.put("'Hello");</code>
-|-
-| <code>echo Waiting...</code>
-| <code>script.echo("Waiting...");</code>
-|-
-| <code>pause 3</code>
-| <code>script.pause(3);</code>
-|-
-| <code>move north</code>
-| <code>script.move("north");</code>
-|-
-| <code>nextroom</code>
-| <code>script.waitNextRoom();</code>
-|-
-| <code>wait</code>
-| <code>script.waitForPrompt();</code>
-|-
-| <code>waitfor You feel fully prepared</code>
-| <code>script.waitFor("You feel fully prepared");</code>
-|-
-| <code>waitforre You feel fully .+</code>
-| <code>script.waitForRe("You feel fully .+");</code>
-|-
-| <code>exit</code>
-| <code>script.exit();</code>
-|-
-| <code>setVariable x 1</code>
-| <code>script.setVariable("x", "1");</code>
-|-
-| <code>getVital health foo</code>
-| <code>foo = script.getVital("health");</code>
-|-
-| <code>getComponent mechlore exp Mechanical Lore</code>
-| <code>mechlore = script.getComponent("exp Mechanical Lore");</code>
-|-
-| To retrieve a server side variable called x:
-| <code>var x = script.getVariable("x");</code>
-|}
+| WSL Example                      | Javascript equivalent                         |
+| -------------------------------- | --------------------------------------------- |
+| `put 'Hello`                     | `script.put("'Hello");`                       |
+| `echo Waiting...`                | `script.echo("Waiting...");`                  |
+| `pause 3`                        | `script.pause(3);`                            |
+| `move north`                     | `script.move("north");`                       |
+| `nextroom`                       | `script.waitNextRoom();`                      |
+| `wait`                           | `script.waitForPrompt();`                     |
+| `waitfor prepared`               | `script.waitFor("prepared");`                 |
+| `exit`                           | `script.exit();`                              |
+| `setVariable x 1`                | `script.setVariable("x", "1");`               |
+| `getVital health foo`            | `foo = script.getVital("health");`            |
+| `getComponent app exp Appraisal` | `app = script.getComponent("exp Appraisal");` |
+| `%x`                             | `script.getVariable("x");`                    |
 
-====Actions and Matches====
-The biggest difference in the Javascript interace is the way that actions and match/matchWait are performed. The basic execution/flow is similar, but in Javascript we use function objects rather than labels, and a match array for match/matchWait. Let's first take a look at an example matchWait
+### Actions and Matches
+The biggest difference in the Javascript interface is the way that actions and match/matchWait are performed. The basic execution/flow is similar, but in Javascript we use function objects rather than labels, and a match array for match/matchWait. Let's first take a look at an example matchWait
 
 <pre>
 match Locked mind lock
@@ -165,7 +138,7 @@ matches.matchWait();
 </pre>
 
 If you need to reuse a MatchList object, the method restart() is available to restart recording. Also match(), matchRe(), and matchWait() will restart recording if it isn't recording already.
-<br />
+
 If you need to pass some arguments to your function, you can use an anonymous function to call your function.
 
 <pre>
@@ -220,39 +193,25 @@ script.addAction(movedRoom, "Obvious paths: (.+).");
 script.move("north");
 </pre>
 
-===Include===
+### Include
 Including another JS script into your initial script is possible using the built in include function.
 <pre>
 // Include ranged.js
 include("ranged.js");
 </pre>
 
-===Timer===
+### Timer
 
 WSL has the command TIMER to keep track of elapsed time. JS has script.setInterval(command, period) and script.setTimeout(command, delay). They have the same semantics as the typical usage as in [http://www.elated.com/articles/javascript-timers-with-settimeout-and-setinterval/].
 
-===Special Variables===
+### Special Variables
 This is a table of all the other special variables provided by Warlock, and an explanation of each variable's value.
-{| class="wikitable"
-|-
-! Variable name
-! Value
-|-
-| roundtime
-| An integer describing the amount of time left in the current roundtime (or 0).
-|-
-| casttime
-| An integer describing the amount of time left in the current casttime (or 0). (Only seen in GS4)
-|-
-| leftHand
-| A string with the contents of the left hand.
-|-
-| rightHand
-| A string with the contents of the right hand.
-|-
-| spell
-| A string with the spell currently being prepared.
-|-
-| monstercount
-| An integer containing the number of monster-bolded NPCs in the room.
-|}
+
+| Variable name | Value |
+| ------------- | ----- |
+| roundtime     | An integer describing the amount of time left in the current roundtime (or 0). |
+| casttime      | An integer describing the amount of time left in the current casttime (or 0).  |
+| leftHand      | A string with the contents of the left hand. |
+| rightHand     | A string with the contents of the right hand. |
+| spell         | A string with the spell currently being prepared. |
+| monstercount  | An integer containing the number of bold NPCs in the room. |
